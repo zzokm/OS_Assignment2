@@ -14,12 +14,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
@@ -27,7 +25,6 @@ import javafx.util.converter.IntegerStringConverter;
 import metrics.SchedulingMetrics;
 import model.Process;
 import model.TimeStepRecord;
-import output.TraceTableFormatter;
 import scheduler.SJFScheduler;
 import scheduler.Scheduler;
 import scheduler.acs.ACSScheduler;
@@ -68,9 +65,7 @@ public class MainController {
     @FXML private TableColumn<ProcessRow, Integer> colPri;
 
     @FXML private Button playPauseButton;
-    @FXML private Slider speedSlider;
     @FXML private VBox visualContainer;
-    @FXML private TextArea traceArea;
 
     @FXML private TableView<Process> metricsTable;
     @FXML private TableColumn<Process, String> mColId;
@@ -297,8 +292,7 @@ public class MainController {
             }
         }
 
-        double delayMs = 1100.0 - speedSlider.getValue();
-        playTimeline = new Timeline(new KeyFrame(Duration.millis(Math.max(80, delayMs)), e -> {
+        playTimeline = new Timeline(new KeyFrame(Duration.millis(500), e -> {
             if (currentStepIndex + 1 < getTotalSteps()) {
                 currentStepIndex++;
                 updateVisualsForCurrentStep();
@@ -329,7 +323,6 @@ public class MainController {
         currentStepIndex = -1;
         ganttChart.clear();
         queueVisualizer.clear();
-        traceArea.clear();
         metricsTable.getItems().clear();
         avgTatLabel.setText("Avg Turnaround Time: -");
         avgWtLabel.setText("Avg Waiting Time: -");
@@ -362,7 +355,6 @@ public class MainController {
                 acsTrace = acs.getExecutionTrace();
                 sjfTrace = null;
                 lastMetrics = acs.getMetrics();
-                traceArea.setText(TraceTableFormatter.formatAcsTrace(acsTrace));
             } else {
                 SJFScheduler sjf = new SJFScheduler(cs);
                 sjf.loadProcesses(workload);
@@ -372,7 +364,6 @@ public class MainController {
                 sjfTrace = trace;
                 acsTrace = null;
                 lastMetrics = sjf.getMetrics();
-                traceArea.setText(TraceTableFormatter.formatSjfTrace(sjfTrace));
             }
             lastSimulatedConfigSignature = getCurrentConfigSignature();
             return true;

@@ -5,14 +5,12 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
@@ -95,12 +93,6 @@
                                     <Button fx:id="resetButton" mnemonicParsing="false" onAction="#handleReset" text="Reset" />
                                  </children>
                               </HBox>
-                              <HBox alignment="CENTER_LEFT" spacing="8.0">
-                                 <children>
-                                    <Label text="Speed:" />
-                                    <Slider fx:id="speedSlider" max="1000.0" min="100.0" value="450.0" HBox.hgrow="ALWAYS" />
-                                 </children>
-                              </HBox>
                            </children>
                         </VBox>
                      </content>
@@ -120,11 +112,6 @@
                                     <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
                                  </padding>
                               </VBox>
-                           </content>
-                        </Tab>
-                        <Tab text="Execution Trace Table">
-                           <content>
-                              <TextArea fx:id="traceArea" editable="false" style="-fx-font-family: monospace; -fx-font-size: 12px;" />
                            </content>
                         </Tab>
                      </tabs>
