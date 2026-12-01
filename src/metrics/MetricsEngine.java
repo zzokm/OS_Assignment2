@@ -12,10 +12,7 @@ public final class MetricsEngine {
             throw new IllegalArgumentException("Process list must not be null or empty");
         }
 
-        List<Process> sorted = processes.stream()
-                .map(Process::new)
-                .sorted(Comparator.comparing(Process::getId))
-                .toList();
+        List<Process> sorted = processes.stream().map(Process::new).sorted(Comparator.comparing(Process::getId)).toList();
 
         double totalTurnaround = 0.0;
         double totalWaiting = 0.0;
@@ -28,8 +25,7 @@ public final class MetricsEngine {
             int rt = p.getResponseTime();
 
             if (tat < 0 || wt < 0) {
-                throw new IllegalStateException(
-                        "Cannot compute metrics before process finishes: " + p.getId());
+                throw new IllegalStateException("Cannot compute metrics before process finishes: " + p.getId());
             }
 
             totalTurnaround += tat;

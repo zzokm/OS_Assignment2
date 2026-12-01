@@ -9,11 +9,7 @@ public final class SchedulingMetrics {
     private final double averageWaitingTime;
     private final double averageResponseTime;
 
-    public SchedulingMetrics(
-            List<Process> processes,
-            double averageTurnaroundTime,
-            double averageWaitingTime,
-            double averageResponseTime) {
+    public SchedulingMetrics(List<Process> processes, double averageTurnaroundTime, double averageWaitingTime, double averageResponseTime) {
         this.processes = List.copyOf(processes);
         this.averageTurnaroundTime = averageTurnaroundTime;
         this.averageWaitingTime = averageWaitingTime;
